@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Expense Tracker</title>
+</head>
+<body>
+
+<h2>Income & Expense</h2>
+
+<select id="type">
+  <option value="INCOME">Income</option>
+  <option value="EXPENSE">Expense</option>
+</select>
+
+<input id="desc" placeholder="Description">
+<input id="amount" type="number" placeholder="Amount">
+
+<button onclick="add()">Add</button>
+
+<ul id="data"></ul>
+
+<script>
+<!--  const API = "http://localhost:8082/api";-->
+
+const API = "https://your-app.onrender.com/api";
+
+  function add(){
+   fetch(API+"/add",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+     type:type.value,
+     description:desc.value,
+     amount:amount.value,
+     dateTime:new Date()
+    })
+   }).then(load);
+  }
+
+  function load(){
+   fetch(API+"/all")
+   .then(r=>r.json())
+   .then(d=>{
+    data.innerHTML = d.map(x=>`
+     <li>${x.type} - ${x.description} - ${x.amount}</li>
+    `).join('');
+   });
+  }
+
+  load();
+</script>
+
+</body>
+</html>
